@@ -1,0 +1,6 @@
+# ClipDesk Downloader v3.2 Pro — Renew / Buy License Button Config
+# Apna WhatsApp number (digits only with country code, bina '+' ke) ya Telegram link likhein.
+# Ye file ClipDeskDownloader.exe ke sath same folder mein rakhein (optional).
+
+WHATSAPP=
+TELEGRAM=

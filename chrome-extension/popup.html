@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>ClipDesk Downloader</title>
+    <style>
+      body {
+        width: 336px;
+        margin: 0;
+        padding: 14px;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background: #0f172a;
+        color: #f8fafc;
+      }
+      h1 { font-size: 14px; margin: 0 0 4px; }
+      .status { font-size: 11px; color: #94a3b8; margin-bottom: 10px; }
+      .status.ok { color: #34d399; }
+      .status.off { color: #f87171; }
+      select, button {
+        width: 100%;
+        box-sizing: border-box;
+        border-radius: 6px;
+        font-size: 12px;
+      }
+      select {
+        padding: 8px;
+        margin-bottom: 8px;
+        background: #1e293b;
+        color: #f8fafc;
+        border: 1px solid #334155;
+      }
+      button {
+        padding: 8px 12px;
+        border: none;
+        background: #1D4ED8;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:hover { background: #1E40AF; }
+      .row { display: flex; gap: 6px; margin-top: 6px; }
+      button.secondary {
+        background: #1e293b;
+        border: 1px solid #334155;
+        color: #e2e8f0;
+        font-weight: 500;
+        font-size: 11px;
+        padding: 6px 8px;
+      }
+      button.secondary:hover { background: #334155; }
+      .toggles {
+        margin-top: 10px;
+        padding: 8px 10px;
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .toggles label {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 11px;
+        color: #e2e8f0;
+        cursor: pointer;
+      }
+      .toggles input { accent-color: #16a34a; margin: 0; }
+      .msg { margin-top: 8px; font-size: 11px; color: #cbd5e1; min-height: 14px; }
+      .jobs { margin-top: 10px; display: flex; flex-direction: column; gap: 7px; max-height: 220px; overflow-y: auto; }
+      .job { background: #1e293b; border: 1px solid #334155; border-radius: 6px; padding: 8px; font-size: 11px; }
+      .job-top { display: flex; justify-content: space-between; gap: 6px; font-weight: 600; }
+      .job-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .bar { height: 7px; background: #0f172a; border-radius: 4px; overflow: hidden; margin: 5px 0; }
+      .fill { height: 100%; background: #16a34a; }
+      .fill.err { background: #dc2626; }
+      .meta { font-family: Consolas, monospace; font-size: 10px; color: #94a3b8; display: flex; justify-content: space-between; }
+    </style>
+  </head>
+  <body>
+    <h1>ClipDesk Downloader</h1>
+    <div id="status" class="status">Checking background service...</div>
+    <select id="format">
+      <option value="Available Best Quality (MP4)">Available Best Quality (MP4)</option>
+      <option value="Full HD 1080p (MP4)" selected>Full HD 1080p (MP4)</option>
+      <option value="High Quality 720p (MP4)">High Quality 720p (MP4)</option>
+      <option value="Medium Quality 480p (MP4)">Medium Quality 480p (MP4)</option>
+      <option value="Low Quality 360p (MP4)">Low Quality 360p (MP4)</option>
+      <option value="MP3 Audio — High Quality (320k)">MP3 Audio — High Quality (320k)</option>
+      <option value="MP3 Audio — Low Quality (128k)">MP3 Audio — Low Quality (128k)</option>
+    </select>
+    <button id="downloadBtn" type="button">Download Active Tab Video</button>
+    <div class="row">
+      <button id="detectBtn" class="secondary" type="button">Detect Quality</button>
+      <button id="showBtn" class="secondary" type="button">PC App</button>
+      <button id="folderBtn" class="secondary" type="button">Open Folder</button>
+    </div>
+    <div class="toggles">
+      <label title="Catch ZIP, PDF, EXE, APK, MP4, MP3 downloads in Chrome and send to ClipDesk when running">
+        <input id="interceptChk" type="checkbox" />
+        <span>Catch Chrome file downloads (ZIP, PDF, EXE, MP4)</span>
+      </label>
+      <label title="Show Open File / Open Folder / Show Location options after download completes">
+        <input id="afterActionChk" type="checkbox" checked />
+        <span>Show Open File / Folder options on complete</span>
+      </label>
+    </div>
+    <div id="msg" class="msg"></div>
+    <div id="jobs" class="jobs"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>
